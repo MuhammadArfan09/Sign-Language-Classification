@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Sign Language Classification" width="900">
+<img src="banner.svg" alt="Sign Language Classification" width="900">
 
 **English** | [Bahasa Indonesia](README.id.md)
 
