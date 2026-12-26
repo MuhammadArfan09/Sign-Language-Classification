@@ -1,123 +1,63 @@
 <div align="center">
 
+<img src="assets/banner.svg" alt="Sign Language Classification" width="900">
+
 **English** | [Bahasa Indonesia](README.id.md)
 
-# 🤟 Sign Language Classification
-
-### Indonesian Sign Language alphabet classification with LightGBM built from scratch
-
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-from%20scratch-013243?logo=numpy&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
-![Status](https://img.shields.io/badge/status-in%20progress-yellow)
-
-*Helping bridge communication between Deaf, speech-impaired, and hearing people.*
+**Reading BISINDO letters from hand points, with LightGBM written by hand.**
 
 </div>
 
----
+> [!NOTE]
+> Work in progress. The model still needs refining, the GUI is unfinished, and no evaluation results are reported yet.
 
-## 📖 About
+This project classifies the A–Z letters of BISINDO (Indonesian Sign Language). The boosting algorithm is written in NumPy without the `lightgbm` library, so every step can be read and studied. It comes from my work in the 2026 Malang City LKS (vocational student skills competition), Artificial Intelligence category.
 
-Not everyone understands sign language. This project aims to recognize the **A–Z letters of BISINDO** (Indonesian Sign Language) from hand landmark coordinates.
+## From hand to letter
 
-A LightGBM-style gradient boosting algorithm is written by hand in **NumPy**, without the `lightgbm` library, so every step can be studied.
+Each hand is described by 21 points, and each point has x, y and z coordinates. With two hands, one sample has:
 
-This is my work from the **2026 Malang City LKS** (vocational student skills competition), Artificial Intelligence category.
-
-## 🏆 The Competition
-
-The task was a **BISINDO sign language translation system using MediaPipe and LightGBM**, completed in four stages:
-
-| Stage | Topic | Duration |
-|---|---|---|
-| I | Exploratory Data Analysis | 2 hours |
-| II | Data Preprocessing | 2 hours |
-| III | LightGBM Implementation | 6 hours |
-| IV | Model Evaluation | 2 hours |
-
-## 🔄 Pipeline
-
-```mermaid
-flowchart LR
-    A[✋ Hand gesture] --> B[📍 MediaPipe<br/>hand landmarks]
-    B --> C[📄 CSV data]
-    C --> D[🧹 Preprocessing]
-    D --> E[🌳 LightGBM<br/>from scratch]
-    E --> F[🔤 Letter A–Z]
+```text
+2 × 21 × 3 = 126 numbers  →  one letter, A–Z
 ```
 
-> The notebook starts from CSV data. The MediaPipe landmark extraction code is not included yet.
+The notebook starts from CSV data. The MediaPipe code that extracts the points is not included yet.
 
-## 📊 Dataset
+## A clue in the empty cells
 
-| Property | Value |
-|---|---|
-| Samples | 49,107 |
-| Classes | 26 (A–Z) |
-| Features | 126 (2 hands × 21 landmarks × x, y, z) |
-| Samples per class | 1,491 – 2,495 |
-| Duplicate rows | 0 |
-| Empty cells | 1,996,344 |
+The dataset has 49,107 samples in 26 classes, between 1,491 and 2,495 per letter, with no duplicate rows. It also has 1,996,344 empty cells:
 
-💡 **Insight:** the number of empty cells equals the 63 second-hand features across 31,688 samples (about 65% of the data). This suggests most samples capture only one hand.
+```text
+1,996,344 ÷ 63 = 31,688 samples
+```
 
-## 🧠 Notebook Contents
+63 is the number of features for one hand. The count matches about 65% of samples missing the second hand, which suggests most of them capture only one.
 
-1. **Business Understanding**: background and goals.
-2. **EDA**: data structure, missing values, duplicates, correlation, and feature distributions.
-3. **Preprocessing**: *stratified split* (80% train, 16% validation, 4% test), missing value filling, and label encoding.
-4. **Modeling**: hand-written components:
-   - gradient and hessian computation (multiclass softmax)
-   - *histogram binning* (up to 255 bins)
-   - best split search
-   - tree growth and boosting
-   - *hyperparameter tuning*
-5. **Evaluation**: *confusion matrix*, precision, recall, F1-score, accuracy, MCC, and a noise robustness test.
-6. **GUI**: a Tkinter app to import a CSV and predict letters.
+## What is built by hand
 
-## 🚀 Getting Started
+- Gradients and hessians for multiclass softmax
+- Histogram binning, up to 255 bins
+- Best split search
+- Tree growth, boosting and hyperparameter tuning
 
-```bash
+The notebook also covers exploratory analysis, preprocessing (stratified split: 80% train, 16% validation, 4% test), evaluation code (confusion matrix, precision, recall, F1, accuracy, MCC, noise test) and a Tkinter GUI that reads a CSV.
+
+## Run it
+
+```sh
 git clone https://github.com/MuhammadArfan09/Sign-Language-Classification.git
 cd Sign-Language-Classification
 pip install pandas numpy seaborn matplotlib jupyter
 jupyter notebook main.ipynb
 ```
 
-Place the dataset, named `Copy of bisindo_final.csv`, in the same folder as `main.ipynb`. The GUI requires **Tkinter** and a desktop environment (it does not run on Google Colab).
+The dataset `Copy of bisindo_final.csv` must be in the same folder as `main.ipynb`. The GUI needs Tkinter and a desktop, so it does not run on Google Colab.
 
-## 📁 Repository Structure
+## Next
 
-```
-.
-├── main.ipynb                  # Analysis, model, evaluation, and GUI
-├── Copy of bisindo_final.csv   # Hand landmark dataset
-├── README.md                   # English
-└── README.id.md                # Bahasa Indonesia
-```
-
-## 🗺️ Roadmap
-
-- [x] Exploratory Data Analysis
-- [x] Preprocessing
-- [ ] Refine the model implementation
+- [ ] Refine the model
 - [ ] Report evaluation results
 - [ ] Finish the GUI
 - [ ] Real-time webcam prediction with MediaPipe
 
-## 🤝 Contributing
-
-Suggestions and improvements are welcome. Feel free to open an issue or submit a pull request.
-
-## 👨‍💻 Author
-
-Created by [@MuhammadArfan09](https://github.com/MuhammadArfan09)
-
----
-
-<div align="center">
-
-⭐ If you find this project useful, please give it a star!
-
-</div>
+Suggestions are welcome through issues or pull requests.
